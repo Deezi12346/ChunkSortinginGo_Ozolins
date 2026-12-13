@@ -17,7 +17,7 @@ const (
 func ChunkCount(n int) int {
 	k := 0
 	for k*k < n {
-		k++
+		k = k + 1
 	}
 	if k < 4 {
 		k = 4
@@ -28,8 +28,19 @@ func ChunkCount(n int) int {
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+
+	size := len(nums) / k  // how many numbers each chunk gets
+	extra := len(nums) % k // leftover numbers, the first chunks take one each
+	var chunks [][]int
+	for i := 0; i < k; i = i + 1 {
+		n := size
+		if i < extra {
+			n = n + 1
+		}
+		chunks = append(chunks, nums[:n]) // cut off the next chunk
+		nums = nums[n:]                   // keep going with what is left
+	}
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
