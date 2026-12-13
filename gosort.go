@@ -64,8 +64,23 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	if len(chunks) == 0 {
+		return nil
+	}
+	// merge chunks two at a time and keep repeating until only one is left
+	// (one by one was too slow for big inputs)
+	for len(chunks) > 1 {
+		var next [][]int
+		for i := 0; i < len(chunks); i = i + 2 {
+			if i+1 < len(chunks) {
+				next = append(next, MergeTwo(chunks[i], chunks[i+1]))
+			} else {
+				next = append(next, chunks[i]) // no pair for this one, it waits for the next round
+			}
+		}
+		chunks = next
+	}
+	return chunks[0]
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
