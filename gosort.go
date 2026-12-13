@@ -2,6 +2,12 @@
 
 package main
 
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Kristians"
@@ -96,7 +102,7 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 	}
 	wg.Wait() // wait here until every chunk is sorted
 }
-}
+
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
