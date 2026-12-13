@@ -113,9 +113,23 @@ func ConcurrentSort(nums []int) []int {
 	return MergeAll(chunks)
 }
 
+
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	var nums []int
+	lines := strings.Split(text, "\n")
+	for i, line := range lines {
+		line = strings.TrimSpace(line) // gets rid of spaces, tabs and \r
+		if line == "" {
+			continue // blank line, just skip it
+		}
+		n, err := strconv.Atoi(line)
+		if err != nil {
+			// i starts from 0, but line numbers start from 1
+			return nil, fmt.Errorf("line %d: invalid integer %q", i+1, line)
+		}
+		nums = append(nums, n)
+	}
+	return nums, nil
 }
