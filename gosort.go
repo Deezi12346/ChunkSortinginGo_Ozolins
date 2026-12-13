@@ -1,23 +1,28 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Kristians Ozolins 251RDC075
 
 package main
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Kristians"
+	StudentSurname = "Ozolins"
+	StudentID      = "251RDC075"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
 // SortChunk (in given.go); merging is your own code.
 
-// ChunkCount returns how many chunks n numbers are split into:
-// ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+// ChunkCount returns ceil(sqrt(n)), but never fewer than 4. (grade 4)
+// Written with help from Claude: integer loop instead of math.Sqrt.
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	k := 0
+	for k*k < n {
+		k++
+	}
+	if k < 4 {
+		k = 4
+	}
+	return k
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
